@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gatitos aleatorios</title>
+  <link rel="stylesheet" href="styles/favorites.css">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <h1>
+    Gatitos App
+  </h1>
+
+  <span id="error"></span>
+
+  <section id="randomgatitos">
+    <h2>Gatitos aleatorios</h2>
+
+
+    <article>
+      <img id="img1" width="150" height="150" alt="foto gatito">
+      <button id="btn1">
+        guardar gato en favoritos</button>
+    </article>
+
+    <article>
+      <img id="img2" width="150" height="150" alt="foto gatito">
+      <button id="btn2">
+        guardar gato en favoritos</button>
+    </article>
+  </section>
+
+   <button onclick="loadRandomGatitos()">otro gato</button>
+
+  <section id="uploadingMichi">
+    <h2>Sube la foto de tu gatito</h2>
+
+    <form id="uploadingForm">
+      <input id="file" type="file" name="file"> 
+      <button type="button" onclick="uploadCatPhoto()">Subir foto de michi </button>
+    </form>
+  </section>
+
+  <section id="gatitos-favoritos">
+     <h2>Gatitos favoritos</h2>
+   
+    <article>
+      <img id="img4" width="150" height="150" alt="foto gatito">
+      <button>sacar gato de favoritos</button>
+
+    </article>
+
+  </section>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <script src="./main.js"> </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* styles.css completo - Estilo Candy para Gatitos App */
+
+:root {
+  --primary: #e040a0;
+  --primary-hover: #c03080;
+  --bg-color: #fef7ff;
+  --card-bg: #ffffff;
+  --text-main: #2d2d2d;
+  --text-muted: #666666;
+  --radius-pill: 9999px;
+  --radius-lg: 24px;
+  --shadow-candy: 0 8px 24px rgba(224, 64, 160, 0.15);
+  --font-family: 'DM Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+
+/* Sección Gatitos Aleatorios */
+#randomgatitos {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+#randomgatitos article {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  width: 280px;
+  box-shadow: var(--shadow-candy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+#randomgatitos article:hover {
+  transform: translateY(-8px);
+}
+
+#randomgatitos article img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 8px);
+  margin-bottom: 16px;
+}
+
+/* Botones con estilo Pill */
+button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: var(--font-family);
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(224, 64, 160, 0.3);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Botón "Otro Gato" */
+button[onclick="loadRandomGatitos()"] {
+  background-color: #f3f4f6;
+  color: var(--text-main);
+  margin-bottom: 60px;
+}
+
+button[onclick="loadRandomGatitos()"]:hover {
+  background-color: #e5e7eb;
+}
+
+/* Sección de Subida */
+#uploadingMichi {
+  background: white;
+  border: 2px dashed #ffb3d9;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+#uploadingForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+input[type="file"] {
+  font-family: var(--font-family);
+  color: var(--text-muted);
+}
+
+/* Sección Favoritos */
+#gatitos-favoritos {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(224, 64, 160, 0.05);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+}
+
+#gatitos-favoritos h2 {
+  grid-column: 1 / -1;
+  text-align: left;
+}
+
+#gatitos-favoritos article {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-candy);
+}
+
+#gatitos-favoritos article img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+#gatitos-favoritos article:hover img {
+  transform: scale(1.1);
+}
+
+#gatitos-favoritos article button {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  font-size: 0.75rem;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--primary);
+  backdrop-filter: blur(4px);
+}
+
+#gatitos-favoritos article button:hover {
+  background: white;
+  color: var(--primary-hover);
+}
+
+/* Error Message */
+#error {
+  color: #ff4d4d;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
