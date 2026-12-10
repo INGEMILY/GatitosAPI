@@ -1,0 +1,29 @@
+{
+  "name": "gatitosapi-revision",
+  "version": "1.0.0",
+  "description": "Aplicación web de imágenes y favoritos de gatos con JavaScript, Express y The Cat API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/INGEMILY/GatitosAPI.git"
+  },
+  "keywords": [
+    "javascript",
+    "express",
+    "cats",
+    "api"
+  ],
+  "author": "Emily Moreno",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/INGEMILY/GatitosAPI/issues"
+  },
+  "homepage": "https://github.com/INGEMILY/GatitosAPI#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
